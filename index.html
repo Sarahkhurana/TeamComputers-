@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Computers - Cyber Security Assessment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="blob-wrapper" id="theme-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <!-- Global Persistent Sci-Fi Background -->
+    <div id="sci-fi-bg" style="position: fixed; inset: 0; z-index: 0; pointer-events: auto;">
+        <!-- Interactive Cyber Canvas -->
+        <canvas id="cyber-network"></canvas>
+
+        <!-- Giant Rotating Hexagon Rings -->
+        <div class="hero-rings">
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring ring-3"></div>
+        </div>
+
+        <!-- Subtle dark overlay to ensure readability over the moving objects -->
+        <div style="position: absolute; inset: 0; background: rgba(6, 9, 19, 0.6); pointer-events: none;"></div>
+    </div>
+
+    <header style="position: relative; z-index: 10;">
+        <div class="container header-container">
+            <div class="logo">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="url(#gradient)" stroke-width="2.5"
+                    stroke-linecap="round">
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#00F0FF" />
+                            <stop offset="100%" stop-color="#8A2BE2" />
+                        </linearGradient>
+                    </defs>
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+                <span>Team Computers</span>
+            </div>
+            <a href="#assessment" class="btn btn-outline take-assessment-btn" onclick="startAssessment(event)">Take
+                Assessment</a>
+        </div>
+    </header>
+
+    <!-- Added z-index: 10 to all main containers so they sit above the fixed sci-fi background -->
+    <main id="landing-main"
+        style="position: relative; overflow: hidden; min-height: 85vh; display: flex; align-items: center; justify-content: center; width: 100%; z-index: 10;">
+        <section class="hero fade-in-up radar-scan" style="position: relative; z-index: 2;">
+            <svg class="hero-bg-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="M12 8v4"></path>
+                <path d="M12 16h.01"></path>
+            </svg>
+            <div class="container hero-container" style="position: relative; z-index: 10;">
+                <div class="badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        style="margin-right: 6px; display: inline-block; vertical-align: middle;">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    Manufacturing Risk Assessment
+                </div>
+                <h1 class="headline">How Does Your <span class="text-gradient">Cyber Security</span> Compare to Other
+                    Manufacturers?</h1>
+                <p class="subheadline">Most organizations believe they are secure.<br />Few have actually measured it.
+                </p>
+                <div class="cta-wrapper mt-4">
+                    <a href="#assessment" class="btn btn-primary btn-large" onclick="startAssessment(event)">
+                        Start 2-Minute Assessment
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="container fade-in-up text-center"
+            style="position: absolute; bottom: 30px; z-index: 3; width: 100%;">
+            <a href="https://teamcomputers.com/cyber-security/" class="btn btn-outline" target="_blank"
+                rel="noopener noreferrer"
+                style="padding: 0.5rem 1.25rem; font-size: 0.8rem; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);">Know
+                more</a>
+        </section>
+    </main>
+
+    <main id="assessment-main" class="hidden container fade-in-up" style="position: relative; z-index: 10;">
+        <div class="assessment-card glassmorphism radar-scan">
+            <!-- Gamification Tracker -->
+            <div class="gamification-container">
+                <div class="gamification-header" style="align-items: center;">
+                    <span class="gamification-text"
+                        style="color: var(--text-light); text-transform: none; letter-spacing: normal; padding-right: 15px;">How
+                        well do you know
+                        your company's defenses before the virus breaches the system?</span>
+                    <span class="gamification-timer" id="gamification-timer"
+                        style="white-space: nowrap; font-family: monospace; font-size: 0.9rem; letter-spacing: 1.5px;">INFILTRATING...</span>
+                </div>
+                <!-- Network node track -->
+                <div class="virus-track" id="gamification-track"
+                    style="--virus-progress: 0%; border: 1px solid rgba(0,240,255,0.1); border-radius: 12px; padding: 0 10px; background: rgba(0,0,0,0.3);">
+                    <div class="virus-line"></div>
+                    <div class="virus-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="var(--danger)"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M20 8h-2.81c-.45-.78-1.07-1.45-1.82-1.96L17 4.41 15.59 3l-2.17 2.17C12.96 5.06 12.49 5 12 5c-.49 0-.96.06-1.41.17L8.41 3 7 4.41l1.62 1.63C7.88 6.55 7.26 7.22 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81c1.04 1.79 2.97 3 5.19 3s4.15-1.21 5.19-3H20v-2h-2.09c.05-.33.09-.67.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20V8zm-6 8h-4v-2h4v2zm0-4h-4v-2h4v2z" />
+                        </svg>
+                    </div>
+                    <!-- Data nodes on the line -->
+                    <div
+                        style="position:absolute; left:25%; top: 12px; height:6px; width:6px; background: rgba(0,240,255,0.5); border-radius:50%; pointer-events:none;">
+                    </div>
+                    <div
+                        style="position:absolute; left:50%; top: 12px; height:6px; width:6px; background: rgba(0,240,255,0.5); border-radius:50%; pointer-events:none;">
+                    </div>
+                    <div
+                        style="position:absolute; left:75%; top: 12px; height:6px; width:6px; background: rgba(0,240,255,0.5); border-radius:50%; pointer-events:none;">
+                    </div>
+
+                    <div class="server-icon" style="right: 5px;">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M20 18L22 18L22 20L2 20L2 18L4 18V6C4 4.89543 4.89543 4 6 4H18C19.1046 4 20 4.89543 20 6V18ZM6 6V16H18V6H6Z" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-bar-container" style="display:none;">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <p class="question-counter" id="question-counter">Question 1 of 6</p>
+            <h2 class="question-text" id="question-text">Loading...</h2>
+            <div class="options-container" id="options-container"></div>
+            <div class="assessment-footer">
+                <button class="btn btn-outline" id="prev-btn" style="visibility: hidden;">Back</button>
+            </div>
+        </div>
+    </main>
+
+    <main id="lead-capture-main" class="hidden container fade-in-up" style="position: relative; z-index: 10;">
+        <div class="assessment-card glassmorphism text-center radar-scan">
+            <h2 class="result-title" style="font-size: 2rem;">Assessment Complete</h2>
+            <p class="dynamic-reasoning"
+                style="margin-top:-0.5rem; margin-bottom: 2rem; color: var(--text-muted-dark);">Enter your details to
+                generate your risk profile.</p>
+            <form id="lead-form" class="lead-form">
+                <div class="form-group"><label>Full Name</label><input type="text" id="fullName" placeholder="Jane Doe"
+                        required></div>
+                <div class="form-group"><label>Company Name</label><input type="text" id="companyName"
+                        placeholder="Acme Manufacturing" required></div>
+                <div class="form-group"><label>Work Email</label><input type="email" id="workEmail"
+                        placeholder="jane@manufacturer.com" required></div>
+                <button type="submit" class="btn btn-primary btn-large w-100 mt-2">Reveal My Score</button>
+            </form>
+        </div>
+    </main>
+
+    <main id="result-main" class="hidden container fade-in-up" style="position: relative; z-index: 10;">
+        <div class="result-card glassmorphism radar-scan">
+            <h2 class="result-title text-center">System Analysis Complete: Your Cyber Risk Profile</h2>
+
+            <div class="score-circle"><span id="final-score">0</span><span class="score-max">/100</span></div>
+
+            <div class="text-center">
+                <div class="risk-badge" id="risk-badge">Calculating Level...</div>
+            </div>
+
+            <div class="dynamic-reasoning" id="dynamic-reasoning">
+                <!-- Dynamically populated based on score -->
+            </div>
+
+            <hr class="result-divider" />
+
+            <div class="static-insights">
+                <h3>Key Observations <span
+                        style="font-size:0.9rem; font-family:'Inter', sans-serif; font-weight:400; text-transform:none; color:var(--text-muted-dark); display:block; margin-top:5px;">(Based
+                        on Industry Patterns)</span></h3>
+                <p>Across manufacturing organizations:</p>
+                <ul>
+                    <li>Backup readiness is often assumed, not tested</li>
+                    <li>OT environments remain partially or completely unmonitored</li>
+                    <li>Vendor access is one of the least controlled entry points</li>
+                    <li>Detection time is longer than expected</li>
+                </ul>
+                <p>These patterns are consistent—even in organizations with mature IT security.</p>
+
+                <h3>What You Should Look At Next</h3>
+                <p>Regardless of your score, the following areas typically define resilience:</p>
+                <ul>
+                    <li><strong>Backup Recovery Confidence</strong><br />Not just availability—but actual recoverability
+                    </li>
+                    <li><strong>OT / ICS Visibility</strong><br />Ability to detect anomalies in operational
+                        environments</li>
+                    <li><strong>Third-Party Access Control</strong><br />Who has access, when, and how it is monitored
+                    </li>
+                    <li><strong>Detection & Response Speed</strong><br />Time taken to identify and act on threats</li>
+                </ul>
+
+                <div
+                    style="background: rgba(0, 240, 255, 0.05); padding: 1.5rem; border-left: 4px solid var(--accent-1); margin-top: 2.5rem; border-radius: 4px;">
+                    <h3 style="margin-top:0;">Final Thought</h3>
+                    <p style="font-weight: 600; color: var(--text-light);">Most organizations believe they are prepared.
+                    </p>
+                    <p style="color: var(--text-light);">But cybersecurity in manufacturing is not tested during
+                        audits.<br />
+                        <strong style="color: var(--danger);">It is tested during disruption.</strong>
+                    </p>
+                </div>
+
+                <div class="next-step-box">
+                    <h3 class="mb-2">Next Step</h3>
+                    <p>If you want a deeper breakdown of your risk areas:</p>
+                    <a href="https://teamcomputers.com/cyber-security/" class="btn btn-primary btn-large mt-3"
+                        target="_blank" rel="noopener noreferrer">
+                        Schedule a Security Discussion
+                    </a>
+                </div>
+            </div>
+
+            <div class="result-actions text-center mt-5">
+                <button class="btn btn-outline" onclick="location.reload()">Take Assessment Again</button>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="container text-center" style="position:relative; z-index:10;">
+            <p>&copy; 2026 Team Computers. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
